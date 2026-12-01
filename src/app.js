@@ -226,6 +226,19 @@ function restartPreview(from = 0) {
   timer = setInterval(step, Math.min(interval, EFFECT_TICK));
 }
 
+// ---------- リセット ----------
+// 保存した内容を消して初期値に戻す。テーマは見た目の好みで、バナーの設定とは別に保存しているので残す。
+// 押し間違いで作りかけのバナーを失わないよう、確認してから戻す（元に戻す機能は持たない）。
+$('reset').addEventListener('click', () => {
+  if (!window.confirm('文字列と設定をすべて初期値に戻します。よろしいですか？')) return;
+  try { localStorage.removeItem(STORE_KEY); } catch {}
+  state = defaults();
+  state.bitmap = renderText(state);
+  loadForm();
+  changed();
+  setStatus('');
+});
+
 const pauseButton = $('pause');
 pauseButton.addEventListener('click', () => {
   paused = !paused;

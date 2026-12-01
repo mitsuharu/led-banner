@@ -56,6 +56,9 @@ select, input[type=number] { background:var(--input); color:var(--fg); border:1p
 button { background:var(--btn); color:var(--fg); border:1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor:pointer; }
 button:hover { border-color: var(--mut); }
 button.primary { background: var(--acc); border-color: var(--acc); color:#fff; font-weight: bold; padding: 8px 18px; }
+button.danger { color: var(--err); }
+.row.reset { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.row.reset .note { margin: 0; }
 button:disabled { opacity: .5; cursor: default; }
 .note { color: var(--mut); font-size: .85rem; margin: 6px 0 0; }
 .status { color: var(--mut); font-size: .9rem; min-height: 1.3em; margin: 10px 0 0; }
